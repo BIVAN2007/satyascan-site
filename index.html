@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SATYA SCAN – Fake News Checker India | Verify News, Links and Screenshots</title>
+<meta name="description" content="SATYA SCAN is a free fake news checker for India. Paste a claim, an article link, a screenshot or speak it, and get a Real, Fake or Unverified verdict with sources.">
+<link rel="canonical" href="https://github.com/BIVAN2007/FILES">
+
+<!-- Google Search Console: replace the content value with the code Google gives you -->
+<meta name="google-site-verification" content="PASTE-CODE-FROM-SEARCH-CONSOLE">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="SATYA SCAN – Fake News Checker India">
+<meta property="og:description" content="Check whether a news story is real or fake. Free, with sources, for text, links, screenshots and voice.">
+<meta property="og:url" content="https://github.com/BIVAN2007/FILES">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="logosatyascan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SATYA SCAN",
+  "alternateName": "SATYA SCAN Fake News Checker",
+  "url": "https://satya-scan.streamlit.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "description": "A free fake news checker for India. Verify a written claim, an article link, a screenshot or a spoken message and get a Real, Fake or Unverified verdict with sources.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "creator": { "@type": "Person", "name": "Bivan Kolay" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SATYA SCAN?",
+      "acceptedAnswer": { "@type": "Answer", "text": "SATYA SCAN is a free website that checks whether a news story looks real or fake. It compares the names, places, dates and numbers in a story with news coverage and published fact-checks, and shows the sources it used." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check a WhatsApp forward or a screenshot?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open the Verify News tab, choose Screenshot, upload the image and press the button. SATYA SCAN reads the visible text and then checks it like any other story." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SATYA SCAN always right?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It uses AI, and AI can make mistakes. Very new or very local stories may not be covered yet, so the result can be Unverified. Always read the sources before you share a story." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SATYA SCAN free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You do not need an account to use it." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --lavender:#CDCBD6; --coral:#D96846; --olive:#596235; --dark:#2F3020;
+    --paper:#F6F5F1; --white:#FFFFFF; --muted:#5f6055;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--dark);font:400 1.05rem/1.7 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  h1,h2,h3{font-family:'Roboto Slab',Georgia,serif;color:var(--dark);line-height:1.15;margin:0}
+  a{color:var(--olive)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header.site{padding:20px 0}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--dark);font:800 1.25rem 'Roboto Slab',serif;letter-spacing:.02em}
+  .brand img{width:44px;height:44px;object-fit:contain}
+  header.site nav a{margin-left:20px;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--dark)}
+  header.site nav a:hover{color:var(--coral)}
+
+  .hero{padding:40px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.03em}
+  .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:20px 0 28px}
+  .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:12px;box-shadow:0 8px 20px rgba(217,104,70,.25)}
+  .btn:hover{background:var(--dark)}
+  .btn.ghost{background:transparent;color:var(--dark);box-shadow:none;border:1.5px solid var(--dark);margin-left:10px}
+  .btn.ghost:hover{background:var(--dark);color:#fff}
+  .hero small{display:block;margin-top:16px;color:var(--muted);font-size:.9rem}
+
+  /* the sample result is the one memorable element */
+  .sample{background:var(--white);border:1px solid var(--lavender);border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(47,48,32,.10);transform:rotate(1.2deg)}
+  .sample .tag{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+  .sample .claim{font-weight:600;line-height:1.45;margin:0 0 16px}
+  .verdict{background:var(--coral);color:#fff;border-radius:12px;padding:14px 16px;text-align:center}
+  .verdict b{display:block;font:800 2rem 'Roboto Slab',serif;letter-spacing:.02em}
+  .verdict span{font-size:.9rem}
+  .rows{margin:16px 0 0;padding:0;list-style:none}
+  .rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--lavender);font-size:.95rem}
+  .ok{color:var(--olive);font-weight:700}
+  .bad{color:#a7432b;font-weight:700}
+
+  section.block{padding:64px 0}
+  section.block.alt{background:var(--white);border-top:1px solid var(--lavender);border-bottom:1px solid var(--lavender)}
+  section.block h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+  section.block p.intro{color:var(--muted);max-width:40em;margin:0 0 32px}
+
+  .ways{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--dark);border-radius:14px;overflow:hidden;background:var(--white)}
+  .ways div{padding:22px}
+  .ways div+div{border-left:1.5px solid var(--dark)}
+  .ways h3{font-size:1.1rem;margin-bottom:6px}
+  .ways p{margin:0;font-size:.95rem;color:var(--muted);line-height:1.55}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .two h3{font-size:1.25rem;margin-bottom:8px}
+  .two p{margin:0 0 24px;color:var(--muted)}
+
+  details{border-top:1px solid var(--lavender);padding:18px 0}
+  details:last-of-type{border-bottom:1px solid var(--lavender)}
+  summary{cursor:pointer;font-weight:700;font-size:1.08rem}
+  details p{margin:12px 0 0;color:var(--muted);max-width:44em}
+
+  .about{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .social a{display:inline-block;margin:6px 10px 0 0;padding:10px 18px;border:1.5px solid var(--dark);border-radius:10px;text-decoration:none;font-weight:600;color:var(--dark)}
+  .social a:hover{background:var(--dark);color:#fff}
+
+  footer{background:var(--dark);color:var(--lavender);padding:36px 0;font-size:.92rem}
+  footer a{color:#fff}
+  footer p{margin:6px 0}
+
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .sample{transform:none}
+    .ways{grid-template-columns:1fr 1fr}
+    .ways div:nth-child(3){border-left:0}
+    .ways div:nth-child(n+3){border-top:1.5px solid var(--dark)}
+    .two{grid-template-columns:1fr;gap:0}
+    header.site nav{display:none}
+    .btn.ghost{margin:12px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="SATYA SCAN logo" width="44" height="44">SATYA SCAN</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Is that news real or fake? Check it in seconds.</h1>
+        <p class="lead">SATYA SCAN is a free fake news checker for India. Paste a claim, an article link or a WhatsApp screenshot, or just say it out loud. You get a verdict and the sources behind it.</p>
+        <a class="btn" href="https://satya-scan.streamlit.app/" rel="noopener">Open SATYA SCAN</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+        <small>No account needed. Works on phone and computer.</small>
+      </div>
+
+      <aside class="sample" aria-label="Sample result">
+        <div class="tag">Sample result (not a real check)</div>
+        <p class="claim">A viral post says a magnitude 6 earthquake hit Siliguri this morning.</p>
+        <div class="verdict"><b>FAKE</b><span>This news contains a false detail</span></div>
+        <ul class="rows">
+          <li><span>Event: earthquake</span><span class="ok">Correct</span></li>
+          <li><span>Place: Siliguri</span><span class="bad">Incorrect</span></li>
+          <li><span>Date: this morning</span><span class="ok">Correct</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <h2>Four ways to check a story</h2>
+      <p class="intro">Use whatever form the news reached you in. SATYA SCAN reads it, finds the main claim, and looks for it in news coverage and published fact-checks.</p>
+      <div class="ways">
+        <div><h3>Paste text</h3><p>Type or paste a headline or a full article.</p></div>
+        <div><h3>Article link</h3><p>Paste the link and the page is read for you.</p></div>
+        <div><h3>Screenshot</h3><p>Upload an image of a post, forward or story. The visible text is read first.</p></div>
+        <div><h3>Speak it</h3><p>Say the news in English, Hindi or Bengali and it is turned into text.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap two">
+      <div>
+        <h3>A clear verdict, with the reasons</h3>
+        <p>Every story gets one of three answers: Real, Fake or Unverified. If one important detail is wrong, such as the person, the place, the date or a number, the whole story is marked Fake.</p>
+        <h3>Detail by detail</h3>
+        <p>You see each detail marked Correct, Incorrect or Unverified, so you know exactly what is wrong and not just that something is.</p>
+      </div>
+      <div>
+        <h3>The sources behind the answer</h3>
+        <p>Each result links to the news reports and fact-checks it relied on. When a story is fake and the reports show what really happened, the true version is shown too.</p>
+        <h3>News from your area first</h3>
+        <p>The home page shows the latest news from your city and state first, then India and the world, with photos and fresh stories through the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <h2>Questions people ask</h2>
+      <details open>
+        <summary>What is SATYA SCAN?</summary>
+        <p>A free website that checks whether a news story looks real or fake. It compares the names, places, dates and numbers in a story with news coverage and published fact-checks, and shows the sources it used.</p>
+      </details>
+      <details>
+        <summary>How do I check a WhatsApp forward or a screenshot?</summary>
+        <p>Open the Verify News tab, choose Screenshot, upload the image and press the button. SATYA SCAN reads the visible text, then checks it like any other story.</p>
+      </details>
+      <details>
+        <summary>Is SATYA SCAN always right?</summary>
+        <p>No. It uses AI, and AI can make mistakes. Very new or very local stories may not be covered yet, so the result can be Unverified. Always read the sources before you share a story.</p>
+      </details>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. You do not need an account to use it.</p>
+      </details>
+      <details>
+        <summary>What happens to what I submit?</summary>
+        <p>Your text, screenshot or recording is sent to Google's Gemini AI service to do the check, and search words are sent to Google News. SATYA SCAN does not keep what you submit. The full details are in the Privacy and Terms tab inside the app.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div>
+        <h2>Built in Kolkata</h2>
+        <p class="intro" style="margin-bottom:0">SATYA SCAN is made by Bivan Kolay to help people slow down and check before they share.</p>
+      </div>
+      <div class="social">
+        <a href="https://www.instagram.com/_._bivan_._/" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/share/1CYzGAKfse/" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/in/bivan-kolay-87623a404" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://satya-scan.streamlit.app/" rel="noopener">Open SATYA SCAN</a></p>
+    <p>AI can be incorrect or make mistakes. Results are not proof, legal advice or a replacement for your own judgement. Read the sources before sharing.</p>
+    <p>&copy; 2026 SATYA SCAN</p>
+  </div>
+</footer>
+
+</body>
+</html>

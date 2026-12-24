@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://BIVAN2007.github.io/FILES/sitemap.xml
