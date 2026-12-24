@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://BIVAN2007.github.io/FILES/sitemap.xml
+Sitemap: https://bivan2007.github.io/satyascan-site/sitemap.xml
